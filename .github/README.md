@@ -57,6 +57,10 @@ AWS and GCP offer compute services for running virtual machines. Here's a compar
 |-----------------------|------------------------------------|------------------------------------|
 | **VM Service**        | EC2                                | Compute Engine                     |
 | **Spot Instances**    | Spot Instances                     | Preemptible, Spot VMs              |
+| **SSH Access**        | Key Pairs                          | Project-wide or Instance-level keys|
+
+👉 **Security Tip:**
+- In GCP, **project-wide SSH keys** are enabled by default, allowing anyone with project-level access to SSH into all VMs. To enforce least privilege, always block project-wide keys at the instance level using `metadata = { block-project-ssh-keys = true }`.
 
 ---
 

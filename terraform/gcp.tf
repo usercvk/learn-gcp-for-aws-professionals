@@ -110,8 +110,14 @@ resource "google_compute_instance" "vm1" {
   # Network tags are used to target Firewall rules to specific instances.
   # This is the GCP equivalent of assigning AWS Security Groups.
   tags = ["test-vm"]
-  lifecycle {
-    ignore_changes = [metadata]
+  # Lifecycle block is commented out to ensure the metadata security fix
+  # (block-project-ssh-keys = true) is tracked and enforced by Terraform.
+  # lifecycle {
+  #   ignore_changes = [metadata]
+  # }
+
+  metadata = {
+    block-project-ssh-keys = true
   }
 }
 
