@@ -93,8 +93,14 @@ resource "google_compute_instance" "vm1" {
   }
 
   tags = ["test-vm"]
-  lifecycle {
-    ignore_changes = [metadata]
+  # Lifecycle block is commented out to ensure the metadata security fix
+  # (block-project-ssh-keys = true) is tracked and enforced by Terraform.
+  # lifecycle {
+  #   ignore_changes = [metadata]
+  # }
+
+  metadata = {
+    block-project-ssh-keys = true
   }
 }
 
