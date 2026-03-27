@@ -91,3 +91,34 @@ For more comparisons between AWS and GCP, visit [GCP Product Comparison Page](ht
 
 ### Terraform Code Samples
 Go to [terraform](../terraform) folder in this repo for more details. Code in this repo is intentionally kept simple and non-modular, with some repetition, to make it easy for new GCP users to understand and adapt.
+
+---
+
+## Infrastructure Provisioned in this Repository
+
+The Terraform code in this repository provisions a secure GCP infrastructure sandbox, demonstrating how AWS networking and compute concepts map to GCP.
+
+### Key Architectural Mappings Demonstrated:
+
+1. **Global VPC vs. Regional VPC**
+   - **AWS:** A VPC is bound to a single region.
+   - **GCP:** The provisioned VPC (`gcp-vpc-1`) is **global** by default. Subnets are then created within specific regions (`northamerica-northeast1` and `northamerica-northeast2`).
+
+2. **Compute Engine vs. EC2**
+   - **AWS:** EC2 instances are placed in private subnets for security.
+   - **GCP:** A Compute Engine VM (`vm1`) is provisioned without an external public IP address, ensuring it remains private.
+
+3. **Cloud NAT vs. NAT Gateway**
+   - **AWS:** A NAT Gateway is deployed in a public subnet to provide internet access to private instances.
+   - **GCP:** A **Cloud Router** and **Cloud NAT** are configured to provide secure outbound internet access for the private VM.
+
+4. **Firewall Rules vs. Security Groups**
+   - **AWS:** Security Groups are attached directly to Elastic Network Interfaces (ENIs) or instances.
+   - **GCP:** Firewall rules are applied at the network level and target specific instances using **Network Tags** (e.g., `target_tags = ["test-vm"]`).
+
+5. **Secure SSH Access (IAP vs. Bastion/Session Manager)**
+   - **AWS:** Traditionally requires a Bastion host in a public subnet or AWS Systems Manager Session Manager.
+   - **GCP:** The ingress firewall rule allows SSH (port 22) exclusively from `35.235.240.0/20`. This is the IP range for **Google Identity-Aware Proxy (IAP)**, allowing secure SSH access to the private VM without exposing it to the public internet or managing SSH keys.
+
+6. **Egress Control**
+   - The environment enforces strict egress filtering. A high-priority rule denies all outbound traffic, while a lower-priority exception allows only ICMP (ping) traffic to `8.8.8.8` for testing connectivity.
