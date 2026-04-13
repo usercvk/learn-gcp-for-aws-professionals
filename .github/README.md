@@ -98,6 +98,29 @@ Go to [terraform](../terraform) folder in this repo for more details. Code in th
 
 ---
 
+## Testing
+
+This repository uses [native Terraform tests](https://developer.hashicorp.com/terraform/language/tests) to verify the infrastructure configuration without deploying real resources.
+
+### Running Tests
+
+To run the tests, navigate to the `terraform/` directory and execute:
+
+```bash
+terraform init
+terraform test
+```
+
+### What's being tested?
+
+The `gcp.tftest.hcl` file performs `command = plan` assertions to verify:
+- **VPC Configuration**: Ensuring routing mode is `GLOBAL` and default subnet creation is disabled.
+- **Subnet Security**: Confirming Private Google Access is enabled for internal service connectivity.
+- **Compute Security**: Verifying that project-wide SSH keys are blocked at the instance level.
+- **Network Security**: Ensuring firewall rules have the correct direction and priority.
+
+---
+
 ## Infrastructure Provisioned in this Repository
 
 The Terraform code in this repository provisions a secure GCP infrastructure sandbox, demonstrating how AWS networking and compute concepts map to GCP.
